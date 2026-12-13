@@ -266,7 +266,7 @@ Les commandes utilisées sont consignées au fur et à mesure dans `.formation/c
 
 ## Lancement de l'application
 
-État actuel : API Spring Boot et base PostgreSQL. Aucun endpoint public pour l'instant ; le front Angular arrive à l'étape 7.
+État actuel : API Spring Boot (recherche, fiche, création, modification), base PostgreSQL et squelette du front Angular. Notions expliquées : [`docs/GLOSSAIRE.md`](docs/GLOSSAIRE.md) (back), [`docs/FRONT.md`](docs/FRONT.md) (front).
 
 ### Prérequis
 
@@ -275,7 +275,7 @@ Les commandes utilisées sont consignées au fur et à mesure dans `.formation/c
 | Git | toute version récente | |
 | Docker + Docker Compose v2 | Docker Desktop, ou Docker Engine sous Linux / WSL | La commande est `docker compose` (sans tiret) |
 
-Java et Maven ne sont **pas** nécessaires sur la machine : tout tourne dans des conteneurs.
+Java, Maven et Node.js ne sont **pas** nécessaires sur la machine : tout tourne dans des conteneurs.
 
 ### Premier lancement
 
@@ -297,14 +297,28 @@ Started AnnuaireApiApplication in ... seconds
 
 Au démarrage, Flyway crée le schéma et les données de référence. Aucune action manuelle sur la base.
 
+### Lancer le front
+
+```bash
+cd nc-main-strack/annuaire-front
+docker compose up -d          # lance ng serve
+docker compose logs -f front  # attendre l'URL Local: http://localhost:4200/
+```
+
+Puis ouvrir http://localhost:4200. Le dossier `node_modules/` n'est pas versionné : après un clone, l'installer une fois avant le premier lancement :
+
+```bash
+docker compose run --rm front npm ci
+```
+
 ### Vérifier
 
 ```bash
 # Tables créées par Flyway
 docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "\dt"'
 
-# L'API répond (404 attendu tant qu'aucun endpoint n'existe)
-curl -i http://localhost:8080/
+# L'API répond : liste des métiers
+curl -i http://localhost:8080/api/professions
 ```
 
 ### Services et ports
@@ -313,8 +327,9 @@ curl -i http://localhost:8080/
 |---|---|---|---|
 | `db` | `annuaire-db` | `localhost:5432` | PostgreSQL 18 |
 | `api` | `annuaire-api` | `localhost:8080` | API Spring Boot (Java 25) |
+| `front` | `annuaire-front` | `localhost:4200` | Serveur de développement Angular 22 (Node 26) |
 
-Ports modifiables dans `.env` (`POSTGRES_PORT`, `API_PORT`) s'ils sont déjà occupés. Les deux ports ne sont exposés que sur `127.0.0.1`.
+Ports modifiables s'ils sont déjà occupés : `POSTGRES_PORT` et `API_PORT` dans `annuaire-api/.env`, `FRONT_PORT` dans un `annuaire-front/.env` (facultatif). Les ports ne sont exposés que sur `127.0.0.1`.
 
 ### Arrêter, relancer, réinitialiser
 

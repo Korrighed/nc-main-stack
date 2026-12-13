@@ -32,7 +32,10 @@ Format : commande · effet · équivalent Laravel · annulation.
 
 ## Angular CLI
 
-_(vide)_
+- `docker run --rm -it --user node -e NG_CLI_ANALYTICS=false -v "$PWD/annuaire-front":/app -w /app node:26-slim npx -y @angular/cli@22 new annuaire-front --directory . --style scss --routing --no-ssr --zoneless --skip-git --ai-config=none --package-manager npm --interactive=false` · génère le workspace Angular dans un conteneur jetable, sans Node local · `composer create-project laravel/laravel` · vider `annuaire-front/`
+- `docker run --rm node:26-slim npx -y @angular/cli@22 new --help` · liste les options de `ng new` pour la version visée · `laravel new --help` · aucune
+- `docker compose up -d` puis `docker compose logs -f front` (depuis `annuaire-front/`) · lance `ng serve` sur `localhost:4200` · `php artisan serve` · `docker compose down`
+- `docker compose run --rm front npm ci` · installe `node_modules/` exactement selon `package-lock.json` (après un clone) · `composer install` · supprimer `node_modules/`
 
 ## IntelliJ (actions de génération)
 
