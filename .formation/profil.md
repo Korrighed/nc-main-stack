@@ -4,7 +4,7 @@ Maintenu par l'agent `formateur`. Modifiable à la main.
 
 ## Étape en cours
 
-Étape 7 — générer le front Angular dans Docker (voir `docs/DATA-MODEL.md` et `README.md` § « Plan de réalisation »).
+Étape 8 — page de recherche + liste, Angular Material, CORS côté API (voir `docs/FRONT.md` et `README.md` § « Plan de réalisation »).
 
 ## Objectif
 
