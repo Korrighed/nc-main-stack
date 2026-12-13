@@ -280,8 +280,8 @@ Java, Maven et Node.js ne sont **pas** nécessaires sur la machine : tout tourne
 ### Premier lancement
 
 ```bash
-git clone https://github.com/Korrighed/nc-main-strack.git
-cd nc-main-strack/annuaire-api
+git clone https://github.com/Korrighed/nc-main-stack.git
+cd nc-main-stack/annuaire-api
 cp .env.example .env          # configuration locale, à adapter si besoin
 docker compose up -d          # démarre PostgreSQL puis l'API
 docker compose logs -f api    # suivre le démarrage, Ctrl+C pour quitter
@@ -299,17 +299,16 @@ Au démarrage, Flyway crée le schéma et les données de référence. Aucune ac
 
 ### Lancer le front
 
-```bash
-cd nc-main-strack/annuaire-front
-docker compose up -d          # lance ng serve
-docker compose logs -f front  # attendre l'URL Local: http://localhost:4200/
-```
-
-Puis ouvrir http://localhost:4200. Le dossier `node_modules/` n'est pas versionné : après un clone, l'installer une fois avant le premier lancement :
+Depuis `annuaire-api/` :
 
 ```bash
-docker compose run --rm front npm ci
+cd ../annuaire-front
+docker compose run --rm front npm ci   # premier lancement seulement : installe node_modules/
+docker compose up -d                   # lance ng serve
+docker compose logs -f front           # attendre l'URL Local: http://localhost:4200/
 ```
+
+Puis ouvrir http://localhost:4200. `npm ci` installe les dépendances exactement selon `package-lock.json` : `node_modules/` n'est pas versionné.
 
 ### Vérifier
 
