@@ -1,0 +1,91 @@
+### Client HTTP d'IntelliJ : étape 6 (détail, création, modification, erreurs).
+### Identifiants relevés dans la base locale le 2026-12-10 (Plombier 53, Coiffeur 50, Nouméa 52, Dumbéa 39, Koné 45,
+### Sophie Martin 64). Sur une autre base, ils diffèrent : les relire avec GET /api/professions et GET /api/cities.
+
+### Fiche détaillée
+GET http://localhost:8080/api/professionals/64
+
+### Fiche inconnue : 404
+GET http://localhost:8080/api/professionals/999999
+
+### Création : 201 + en-tête Location. L'id créé est mémorisé pour les requêtes suivantes.
+POST http://localhost:8080/api/professionals
+Content-Type: application/json
+
+{
+  "lastName": "  Kaouma  ",
+  "firstName": "Léa",
+  "phone": "+687284512",
+  "email": "lea.kaouma@example.com",
+  "address": "",
+  "professionId": 53,
+  "cityIds": [52, 39]
+}
+
+> {% client.global.set("createdId", response.body.id); %}
+
+### Modification : uniquement les communes changent (Nouméa, Dumbéa → Koné). Comparer updatedAt avant / après.
+PUT http://localhost:8080/api/professionals/{{createdId}}
+Content-Type: application/json
+
+{
+  "lastName": "Kaouma",
+  "firstName": "Léa",
+  "phone": "+687284512",
+  "email": "lea.kaouma@example.com",
+  "address": null,
+  "professionId": 53,
+  "cityIds": [45]
+}
+
+### Numéro étranger accepté (E.164)
+PUT http://localhost:8080/api/professionals/{{createdId}}
+Content-Type: application/json
+
+{
+  "lastName": "Kaouma",
+  "firstName": "Léa",
+  "phone": "+33612345678",
+  "email": "lea.kaouma@example.com",
+  "professionId": 53,
+  "cityIds": [45]
+}
+
+### Erreurs de validation : 400 avec un message par champ
+POST http://localhost:8080/api/professionals
+Content-Type: application/json
+
+{
+  "lastName": "",
+  "firstName": "Léa",
+  "phone": "27 11 04",
+  "email": "pas-un-email",
+  "professionId": null,
+  "cityIds": []
+}
+
+### Métier inconnu : 400 sur professionId
+POST http://localhost:8080/api/professionals
+Content-Type: application/json
+
+{
+  "lastName": "Test",
+  "firstName": "Inconnu",
+  "phone": "+687111111",
+  "email": "test.inconnu@example.com",
+  "professionId": 999999,
+  "cityIds": [52]
+}
+
+### Email déjà pris, casse et accents différents : 409
+POST http://localhost:8080/api/professionals
+Content-Type: application/json
+
+{
+  "lastName": "Doublon",
+  "firstName": "Test",
+  "phone": "+687222222",
+  "email": "SOPHIE.MARTIN@example.com",
+  "professionId": 53,
+  "cityIds": [52]
+}

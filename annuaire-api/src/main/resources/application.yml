@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: annuaire-api
+  jpa:
+    # Session Hibernate fermée à la fin du service, pas après le rendu HTTP : pas de requêtes SQL cachées dans le controller.
+    open-in-view: false
+    hibernate:
+      # Hibernate vérifie que les entités correspondent aux tables, sans jamais modifier le schéma (Flyway en est seul responsable).
+      ddl-auto: validate

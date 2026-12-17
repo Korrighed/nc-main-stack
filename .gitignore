@@ -11,15 +11,15 @@
 *.iml
 out/
 
-# --- Maven / Java (backend) ---
-backend/target/
+# --- Maven / Java (annuaire-api) ---
+annuaire-api/target/
 *.class
 *.log
 
-# --- Angular / Node (frontend) ---
-frontend/node_modules/
-frontend/dist/
-frontend/.angular/
+# --- Angular / Node (annuaire-front) ---
+annuaire-front/node_modules/
+annuaire-front/dist/
+annuaire-front/.angular/
 
 # --- Système ---
 .DS_Store

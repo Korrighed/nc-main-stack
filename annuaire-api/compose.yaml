@@ -1,0 +1,52 @@
+# Infrastructure locale : PostgreSQL. Variables lues dans .env (modèle : .env.example).
+
+name: annuaire-api
+
+services:
+  db:
+    image: postgres:18
+    container_name: annuaire-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB manquant dans .env}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER manquant dans .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env}
+    ports:
+      # Lié à 127.0.0.1 : non exposé sur le réseau local.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18+ : montage sur /var/lib/postgresql (plus /data).
+      - annuaire-db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    # JDK seul : Maven est fourni par ./mvnw (Maven Wrapper).
+    image: eclipse-temurin:25-jdk
+    container_name: annuaire-api
+    # UID 1000 = ton utilisateur WSL : les fichiers créés dans target/ t'appartiennent.
+    user: ubuntu
+    working_dir: /app
+    command: ["./mvnw", "spring-boot:run"]
+    environment:
+      # Relaxed binding : SPRING_DATASOURCE_URL remplace spring.datasource.url.
+      # Hôte "db" = nom du service, résolu par le réseau compose.
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    volumes:
+      - ./:/app
+      # Cache Maven persistant. Monté sur le home entier : un volume sur ~/.m2 seul serait créé en root.
+      - annuaire-api-home:/home/ubuntu
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  annuaire-db-data:
+  annuaire-api-home:

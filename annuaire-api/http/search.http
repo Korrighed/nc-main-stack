@@ -1,0 +1,16 @@
+### Client HTTP d'IntelliJ : cliquer sur la flèche verte à gauche d'une requête pour l'exécuter.
+
+### Métiers (liste déroulante)
+GET http://localhost:8080/api/professions
+
+### Communes (liste déroulante)
+GET http://localhost:8080/api/cities
+
+### Recherche sans filtre : toutes les fiches ACTIVE (19 fiches de V5, l'avocat INACTIVE exclu, plus celles créées par l'API)
+GET http://localhost:8080/api/professionals
+
+### Province Sud : chaque fiche une seule fois, même présente dans plusieurs communes du Sud
+GET http://localhost:8080/api/professionals?province=SUD
+
+### Province invalide : erreur 400 attendue
+GET http://localhost:8080/api/professionals?province=OUEST

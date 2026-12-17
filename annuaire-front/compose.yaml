@@ -1,0 +1,23 @@
+# Serveur de développement Angular (ng serve). Aucun Node.js requis sur la machine hôte.
+
+name: annuaire-front
+
+services:
+  front:
+    # Node 26 : LTS active, compatible Angular 22 (^22.22.3 || ^24.15.0 || >=26.0.0).
+    image: node:26-slim
+    container_name: annuaire-front
+    # UID 1000 = ton utilisateur WSL : les fichiers créés (cache .angular/) t'appartiennent.
+    user: node
+    working_dir: /app
+    # --host 0.0.0.0 : écoute sur toutes les interfaces du conteneur, sinon le port publié ne répond pas.
+    command: ["npx", "ng", "serve", "--host", "0.0.0.0", "--port", "4200"]
+    environment:
+      # Désactive la question sur l'envoi de statistiques d'usage.
+      NG_CLI_ANALYTICS: "false"
+    ports:
+      # Lié à 127.0.0.1 : non exposé sur le réseau local.
+      - "127.0.0.1:${FRONT_PORT:-4200}:4200"
+    volumes:
+      # Code monté en direct : une modification du code recharge la page (hot reload).
+      - ./:/app
