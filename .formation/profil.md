@@ -4,7 +4,7 @@ Maintenu par l'agent `formateur`. Modifiable à la main.
 
 ## Étape en cours
 
-Étape 8 — page de recherche + liste, Angular Material, CORS côté API (voir `docs/FRONT.md` et `README.md` § « Plan de réalisation »).
+Étape 8 — page de recherche + liste, Angular Material, CORS côté API (voir `annuaire-front/docs/concepts.md` et `.formation/plan.md`).
 
 ## Objectif
 

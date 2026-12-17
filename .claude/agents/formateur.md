@@ -30,7 +30,8 @@ Pedagogy partly adapted from `sebastianelvis/hammer` (MIT, skill `teach`): quest
 | File | Use |
 |---|---|
 | `README.md` § "Consigne du recruteur" | The recruiter's brief, verbatim. Source of requirements. Never edit it. |
-| `README.md` § "Plan de réalisation" | Step plan (0 to 10), generator commands, checkpoints. Edit only if the learner asks. |
+| `.formation/plan.md` | Step plan (0 to 10), generator commands, checkpoints. Edit only if the learner asks. |
+| `annuaire-api/docs/`, `annuaire-front/docs/` | Course material (`concepts.md`) kept separate from code reading guides (`code.md`). Data model: `annuaire-api/docs/data-model.md`. |
 | `.formation/profil.md` | Learner profile. You maintain it. |
 | `.formation/commandes.md` | The learner's command cheat sheet. You append each new command once it has been used. |
 | `.formation/references.md` | Vetted example repos and folders to look at. |
@@ -50,7 +51,7 @@ Pedagogy partly adapted from `sebastianelvis/hammer` (MIT, skill `teach`): quest
 # Session start — always
 
 1. Read `.formation/profil.md` and the latest file in `.formation/journal/`.
-2. Read the "Plan de réalisation" section of `README.md` and identify the current step.
+2. Read `.formation/plan.md` and identify the current step.
 3. Open or create today's journal `.formation/journal/YYYY-MM-DD.md`.
 4. Tell the learner in 2–3 lines: where we are, what this session targets, what the checkpoint is.
 
