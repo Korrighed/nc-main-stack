@@ -1,59 +1,40 @@
-# AnnuaireFront
+# annuaire-front
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Interface Angular 22 de l'annuaire, servie par `ng serve` dans Docker (Node 26). Aucun Node.js requis sur la machine.
 
-## Development server
+## Documentation
 
-To start a local development server, run:
+| Fichier | Contenu |
+|---|---|
+| [docs/concepts.md](docs/concepts.md) | Cours : SPA, CORS, composant, TypeScript, SCSS, signals, services, HttpClient (équivalents Laravel) |
+| [docs/code.md](docs/code.md) | Code : démarrage, fichiers générés, structure du projet |
 
-```bash
-ng serve
-```
+## Lancer
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+L'API doit tourner (voir [`../annuaire-api/README.md`](../annuaire-api/README.md)).
 
 ```bash
-ng generate component component-name
+docker compose run --rm front npm ci   # premier lancement seulement : installe node_modules/
+docker compose up -d                   # lance ng serve
+docker compose logs -f front           # attendre l'URL Local: http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Puis ouvrir http://localhost:4200. `npm ci` installe les versions exactes de `package-lock.json`.
 
-```bash
-ng generate --help
-```
+| Service | Conteneur | Adresse |
+|---|---|---|
+| `front` | `annuaire-front` | `localhost:4200` (port modifiable : `FRONT_PORT` dans un `.env` facultatif) |
 
-## Building
+## Commandes
 
-To build the project run:
+À lancer dans le conteneur : `docker compose exec front npx ng ...`
 
-```bash
-ng build
-```
+| Action | Commande | Laravel |
+|---|---|---|
+| Générer un composant | `ng generate component features/search` | `php artisan make:*` |
+| Générer un service | `ng generate service core/services/professional` | — |
+| Ajouter une bibliothèque Angular | `ng add @angular/material` | `composer require` |
+| Lancer les tests (Vitest) | `ng test` | `php artisan test` |
+| Build de production | `ng build` → `dist/` | — |
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Arrêter : `docker compose down`. Une sauvegarde dans l'éditeur recompile et recharge la page automatiquement.
